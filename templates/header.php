@@ -7,7 +7,7 @@ if (!empty($user_logo)) {
     $logourl = esc_url($user_logo);
 } elseif (is_zibll_themes()) {
     // 如果没有用户logo且是子比主题，使用子比主题logo
-    $logourl = _pz('logo_src');
+    $logourl = esc_url(_pz('logo_src'));
 } else {
     $logourl = plugins_url('/assets/img/hint.png', dirname(__FILE__));
 }
@@ -19,6 +19,7 @@ if (!empty($user_logo)) {
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
     <link rel="stylesheet" href="<?php echo esc_url(add_query_arg('ver', external_link_asset_version($css_file), $css_url)); ?>" type="text/css">
     <?php 
     $settings = get_option('dmy_link_settings');
@@ -27,8 +28,4 @@ if (!empty($user_logo)) {
     <?php //wp_head(); ?>
 </head>
 <body class="external-overall-body">
-    <div class="external-logo-box">
-        <?php
-        $logo_url = isset($settings['dmy_link_logo']) ? $settings['dmy_link_logo'] : plugins_url('/assets/img/default-logo.png', __FILE__);
-        ?>
-    </div>
+    <div class="external-logo-box"></div>

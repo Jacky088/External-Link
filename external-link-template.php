@@ -13,6 +13,8 @@ if (!defined('ABSPATH')) {
 status_header(200);
 nocache_headers();
 header('X-Robots-Tag: noindex, nofollow', true);
+header('Referrer-Policy: no-referrer', true);
+header('X-Frame-Options: SAMEORIGIN', true);
 
 // 缓存设置数据
 $settings = get_option('dmy_link_settings');

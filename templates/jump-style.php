@@ -32,7 +32,7 @@
         <a href="<?php echo esc_url(home_url('/')); ?>">
           返回首页
         </a>
-        <a href="<?php echo esc_url($link); ?>">
+        <a href="<?php echo esc_url($link); ?>" rel="noopener noreferrer nofollow">
           继续访问
         </a>
       </div>

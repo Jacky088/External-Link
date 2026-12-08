@@ -20,7 +20,7 @@
                     </p>
                 </div>
                 <div class="external-link-zhihu-link-a">
-                    <a href="<?php echo esc_url($link); ?>" target="_self">继续访问</a>
+                    <a href="<?php echo esc_url($link); ?>" target="_self" rel="noopener noreferrer nofollow">继续访问</a>
                 </div>
             </div>
         </div>

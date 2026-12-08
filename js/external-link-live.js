@@ -4,6 +4,10 @@
   if (typeof window.external_link_live_config === 'undefined') return;
   var config = window.external_link_live_config;
   var pending = new Map();
+  var resolvedCache = new Map();
+  var prefetchQueue = [];
+  var activePrefetches = 0;
+  var MAX_CONCURRENT_PREFETCH = 2;
   var originalWindowOpen = window.open;
 
   function isExternal(href) {
@@ -23,6 +27,7 @@
   }
 
   function requestRedirectUrl(href) {
+    if (resolvedCache.has(href)) return Promise.resolve(resolvedCache.get(href));
     if (pending.has(href)) return pending.get(href);
     var request = fetch(config.ajax_url, {
       method: 'POST',
@@ -33,7 +38,11 @@
       if (!response.ok) throw new Error('Link conversion failed');
       return response.json();
     }).then(function (data) {
-      return data.success && data.data && data.data.url ? data.data.url : href;
+      var result = data.success && data.data && data.data.url ? data.data.url : href;
+      if (result !== href) {
+        resolvedCache.set(href, result);
+      }
+      return result;
     }).catch(function () {
       return href;
     }).finally(function () {
@@ -41,6 +50,25 @@
     });
     pending.set(href, request);
     return request;
+  }
+
+  function drainPrefetchQueue() {
+    while (activePrefetches < MAX_CONCURRENT_PREFETCH && prefetchQueue.length > 0) {
+      var link = prefetchQueue.shift();
+      if (!link || !link.isConnected || link.dataset.externalLinkPrefetched) continue;
+      var originalHref = link.dataset.externalLinkOriginal || link.href;
+      activePrefetches++;
+      (function (targetLink, href) {
+        requestRedirectUrl(href).then(function (redirectUrl) {
+          if (redirectUrl !== href) targetLink.href = redirectUrl;
+          targetLink.dataset.externalLinkPrefetched = '1';
+          delete targetLink.dataset.externalLinkPrefetching;
+        }).finally(function () {
+          activePrefetches--;
+          drainPrefetchQueue();
+        });
+      })(link, originalHref);
+    }
   }
 
   // 为节点内所有外部链接添加 data-external-link 标记（覆盖动态弹窗、AJAX加载等所有场景）
@@ -87,13 +115,10 @@
         link.dataset.externalLink = '1';
         link.dataset.externalLinkOriginal = link.href;
         link.dataset.externalLinkPrefetching = '1';
-        requestRedirectUrl(link.href).then(function (redirectUrl) {
-          if (redirectUrl !== link.href) link.href = redirectUrl;
-          link.dataset.externalLinkPrefetched = '1';
-          delete link.dataset.externalLinkPrefetching;
-        });
+        prefetchQueue.push(link);
       });
     });
+    drainPrefetchQueue();
   }
 
   // 核心拦截处理：监听点击事件
@@ -185,18 +210,37 @@
   document.addEventListener('click', handleNavigation, true);
   document.addEventListener('auxclick', handleNavigation, true);
 
-  // 监听 DOM 树变动，自动为新增的弹窗、模态框、异步加载内容标记外链
+  // 监听 DOM 树变动，批量合并处理新增节点，自动为弹窗/异步内容标记外链
   if ('MutationObserver' in window && document.body) {
+    var pendingNodes = [];
+    var flushScheduled = false;
+    var flushPendingNodes = function () {
+      flushScheduled = false;
+      var nodes = pendingNodes.splice(0, pendingNodes.length);
+      nodes.forEach(function (node) {
+        if (!node.isConnected) return;
+        markLinksInNode(node);
+        markScopedLinks(node);
+        preconvertScopedLinks(node);
+      });
+    };
+
     new MutationObserver(function (mutations) {
       mutations.forEach(function (mutation) {
         mutation.addedNodes.forEach(function (node) {
           if (node.nodeType === 1) {
-            markLinksInNode(node);
-            markScopedLinks(node);
-            preconvertScopedLinks(node);
+            pendingNodes.push(node);
           }
         });
       });
+      if (pendingNodes.length > 0 && !flushScheduled) {
+        flushScheduled = true;
+        if (typeof window.requestAnimationFrame === 'function') {
+          window.requestAnimationFrame(flushPendingNodes);
+        } else {
+          setTimeout(flushPendingNodes, 16);
+        }
+      }
     }).observe(document.body, { childList: true, subtree: true });
   }
 })();

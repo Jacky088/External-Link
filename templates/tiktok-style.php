@@ -20,7 +20,7 @@
 
   <div class="external-tiktok-button-group external-tiktok-button-open-anyway-group">
     <div class="external-tiktok-button-open-link">
-      <a href="<?php echo esc_url($link); ?>" target="_self"
+      <a href="<?php echo esc_url($link); ?>" target="_self" rel="noopener noreferrer nofollow"
         style="font-family:'Tiktok Text'; font-size:18px; color:#161823; font-weight:600; line-height:25px;">
         点击跳转
       </a>

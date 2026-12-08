@@ -23,7 +23,7 @@
                 </div>
             </div>
             <div class="external-link-default-link-a">
-                <a href="<?php echo esc_url($link); ?>" target="_self">继续访问</a>
+                <a href="<?php echo esc_url($link); ?>" target="_self" rel="noopener noreferrer nofollow">继续访问</a>
                 <a href="<?php echo esc_url(home_url('/')); ?>">返回文章</a>
             </div>
         </div>

@@ -240,6 +240,12 @@ external-link/
 
 ## 更新日志
 
+### v1.3.2
+
+- **修复**：修正 AES-GCM Token 有效期计算逻辑（将分钟数正确换算为到期时间戳，避免设置非 0 有效期后立即失效）。
+- **安全**：跳转页新增 `Referrer-Policy: no-referrer`、`X-Frame-Options: SAMEORIGIN` 与 `<meta name="referrer" content="no-referrer">`，所有跳转模板外链统一补充 `rel="noopener noreferrer nofollow"`；新增「兼容旧版 AES-CBC Token」开关；完善属性转义、评论链接替换与卸载 SQL 预处理。
+- **优化**：白名单规则增加单次请求静态缓存；整页输出缓冲排除 Feed/Robots/Trackback/JSON 请求；前端预转链增加结果缓存与并发队列控制，`MutationObserver` 改为批量合并处理。
+
 ### v1.3.1
 
 - **优化**：全量拦截动态弹窗与模态框（Modal）中的外链，通过 MutationObserver 对新增节点自动标记，无需手动配置选择器。

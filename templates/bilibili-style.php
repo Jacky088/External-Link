@@ -24,7 +24,7 @@
                 </div>
                 <div class="external-link-bilibili-link-a">
                     <a class="external-link-bilibili-link-a-no1" href="<?php echo esc_url(home_url('/')); ?>">返回文章</a>
-                    <a class="external-link-bilibili-link-a-no2" href="<?php echo esc_url($link); ?>" target="_self">继续访问</a>
+                    <a class="external-link-bilibili-link-a-no2" href="<?php echo esc_url($link); ?>" target="_self" rel="noopener noreferrer nofollow">继续访问</a>
                 </div>
             </div>
         </div>

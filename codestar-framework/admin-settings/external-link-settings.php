@@ -452,6 +452,14 @@ function external_link_create_security_section($prefix) {
                 'dependency' => ['dmy_link_verification_method', '==', 'aes_encryption'],
             ],
             [
+                'id'        => 'dmy_link_allow_legacy_cbc',
+                'type'      => 'switcher',
+                'title'     => '兼容旧版 AES-CBC Token',
+                'desc'      => '开启后继续兼容早期版本的 AES-CBC 跳转链接；若站点为全新安装或已迁移至新版 GCM，建议关闭以禁用无完整性校验的旧版密文。',
+                'default'   => true,
+                'dependency' => ['dmy_link_verification_method', '==', 'aes_encryption'],
+            ],
+            [
                 'id'      => 'dmy_link_referer_protect',
                 'type'    => 'switcher',
                 'title'   => external_link_title_chip('fa-shield-alt', '#ef4444', '#fdeaea') . '启用 Referer 防护',
