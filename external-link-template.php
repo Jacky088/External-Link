@@ -27,14 +27,20 @@ if ($style === '') {
 
 // 定义风格模板映射
 define('EXTERNAL_LINK_TEMPLATES', [
-    'external-link-bilibili' => 'bilibili-style.php',
-    'external-link-tencent'  => 'tencent-style.php',
-    'external-link-csdn'     => 'csdn-style.php',
-    'external-link-zhihu'    => 'zhihu-style.php',
-    'external-link-jump'     => 'jump-style.php',
-    'external-link-default'  => 'default-style.php',
-    'external-link-moxing'   => 'moxing-style.php',
-    'external-link-tiktok'   => 'tiktok-style.php'
+    'external-link-bilibili'  => 'bilibili-style.php',
+    'external-link-tencent'   => 'tencent-style.php',
+    'external-link-csdn'      => 'csdn-style.php',
+    'external-link-zhihu'     => 'zhihu-style.php',
+    'external-link-jump'      => 'jump-style.php',
+    'external-link-default'   => 'default-style.php',
+    'external-link-moxing'    => 'moxing-style.php',
+    'external-link-tiktok'    => 'tiktok-style.php',
+    'external-link-darkglass' => 'darkglass-style.php',
+    'external-link-apple'     => 'apple-style.php',
+    'external-link-notion'    => 'notion-style.php',
+    'external-link-shield'    => 'shield-style.php',
+    'external-link-aurora'    => 'aurora-style.php',
+    'external-link-terminal'  => 'terminal-style.php'
 ]);
 
 // 确保样式表加载

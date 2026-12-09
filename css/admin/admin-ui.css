@@ -582,7 +582,28 @@
     border-color: #e3e8f2;
 }
 
-/* 样式选择卡片组：统一悬停阴影与圆角 */
+/* 样式选择卡片组：标题置顶，选项区占满整行宽度 */
+.csf-options .csf-section .csf-field.el-assets-field {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    height: 0;
+    overflow: hidden;
+}
+
+.csf-options .csf-field-image_select .csf-title {
+    width: 100%;
+    float: none;
+    margin-bottom: 16px;
+}
+
+.csf-options .csf-field-image_select .csf-fieldset {
+    width: 100%;
+    float: none;
+    margin-left: 0;
+}
+
 .csf-options .csf-field-image_select figure {
     border-radius: 12px;
 }

@@ -1,0 +1,119 @@
+.external-overall-html,
+.external-overall-body {
+  min-height: 100%;
+  margin: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.22), transparent 60%), #09090b;
+  color: #fafafa;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.external-link-darkglass-box {
+  padding-top: 180px;
+  width: 500px;
+  max-width: 92%;
+  margin: auto;
+  word-break: break-all;
+}
+
+.external-link-darkglass-logo {
+  width: 100%;
+  max-width: 180px;
+  margin: 0 auto 18px;
+  text-align: center;
+}
+.external-link-darkglass-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 56px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.external-link-darkglass-card {
+  background: rgba(24, 24, 27, 0.78);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+
+.external-link-darkglass-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fafafa;
+  margin-bottom: 10px;
+}
+
+.external-link-darkglass-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #818cf8;
+  flex-shrink: 0;
+}
+
+.external-link-darkglass-desc {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a1a1aa;
+}
+
+.external-link-darkglass-url {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #c7d2fe;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  margin-bottom: 20px;
+}
+
+.external-link-darkglass-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.external-link-darkglass-btn-secondary {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #a1a1aa;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+
+.external-link-darkglass-btn-primary {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+  text-decoration: none;
+}
+
+@media (max-width: 450px) {
+  .external-link-darkglass-box {
+    padding-top: 110px;
+    width: 94%;
+  }
+  .external-link-darkglass-logo {
+    max-width: 140px;
+  }
+  .external-link-darkglass-logo img {
+    max-height: 44px;
+  }
+}

@@ -229,11 +229,12 @@ function external_link_create_style_section($prefix) {
         'fields' => [
             external_link_section_head_field('fa-paint-brush', '样式设置', '自定义跳转页的外观样式', '#f59e0b'),
             [
-                'type' => 'content',
+                'type'    => 'content',
+                'class'   => 'el-assets-field',
                 'content' => '<style>
-                    .csf--image-group{display:flex;flex-wrap:wrap;gap:24px;padding:8px 2px}
+                    .csf--image-group{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:22px;padding:4px 2px}
                     .csf--image-group .csf--image{margin:0;position:relative}
-                    .csf--image-group .csf--image figure{width:160px;margin:0;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+                    .csf--image-group .csf--image figure{width:100%;margin:0;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
                     .csf--image-group .csf--image figure:hover{transform:translateY(-4px)}
                     .csf--image-group .csf--image img{width:100%;height:auto;border:1px solid #e8e8e8;border-radius:12px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:border-color .2s ease,box-shadow .2s ease}
                     .csf--image-group .csf--image:hover img{box-shadow:0 8px 22px rgba(0,0,0,.12)}
@@ -302,7 +303,13 @@ function external_link_create_style_section($prefix) {
                             "external-link-zhihu":"知乎",
                             "external-link-jump":"通用跳转",
                             "external-link-moxing":"墨星博客",
-                            "external-link-tiktok":"TikTok"
+                            "external-link-tiktok":"TikTok",
+                            "external-link-darkglass":"深色毛玻璃",
+                            "external-link-apple":"苹果极简",
+                            "external-link-notion":"极简文档风",
+                            "external-link-shield":"安全盾牌",
+                            "external-link-aurora":"极光渐变",
+                            "external-link-terminal":"开发者终端"
                         };
                         document.querySelectorAll(".csf--image-group .csf--image figure").forEach(function(fig){
                             var input = fig.querySelector("input");
@@ -331,8 +338,14 @@ function external_link_create_style_section($prefix) {
                     'external-link-csdn'     => $plugin_url . 'assets/img/csdn-min.png',
                     'external-link-zhihu'    => $plugin_url . 'assets/img/zhihu-min.png',
                     'external-link-jump'     => $plugin_url . 'assets/img/jump-min.png',
-                    'external-link-moxing'   => $plugin_url . 'assets/img/moxingbk-min.png',
-                    'external-link-tiktok'   => $plugin_url . 'assets/img/tiktok-min.png',
+                    'external-link-moxing'    => $plugin_url . 'assets/img/moxingbk-min.png',
+                    'external-link-tiktok'    => $plugin_url . 'assets/img/tiktok-min.png',
+                    'external-link-darkglass' => $plugin_url . 'assets/img/darkglass-min.svg',
+                    'external-link-apple'     => $plugin_url . 'assets/img/apple-min.svg',
+                    'external-link-notion'    => $plugin_url . 'assets/img/notion-min.svg',
+                    'external-link-shield'    => $plugin_url . 'assets/img/shield-min.svg',
+                    'external-link-aurora'    => $plugin_url . 'assets/img/aurora-min.svg',
+                    'external-link-terminal'  => $plugin_url . 'assets/img/terminal-min.svg',
                 ],
                 'default' => 'external-link-default',
                 'inline'  => true
